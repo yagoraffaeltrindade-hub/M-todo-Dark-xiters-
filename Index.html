@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Dashboard Premium</title>
+
+<style>
+:root{
+--neon:#b300ff;
+--bg1:#0c0018;
+--bg2:#1a0033;
+--card:#16002b;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+background:linear-gradient(160deg,var(--bg1),var(--bg2));
+color:white;
+display:flex;
+justify-content:center;
+padding:12px;
+}
+
+.container{width:100%;max-width:400px}
+
+.title{
+text-align:center;
+font-size:22px;
+font-weight:bold;
+color:var(--neon);
+margin-bottom:12px;
+text-shadow:0 0 15px var(--neon);
+}
+
+.card{
+background:var(--card);
+border-radius:14px;
+margin-bottom:10px;
+overflow:hidden;
+box-shadow:0 0 20px #000;
+}
+
+.header{
+padding:12px;
+background:var(--neon);
+color:#000;
+font-weight:bold;
+cursor:pointer;
+font-size:14px;
+}
+
+.content{
+display:none;
+padding:10px;
+animation:fade .3s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(-5px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.option{
+background:#fff;
+color:#000;
+padding:8px;
+margin-bottom:8px;
+border-radius:8px;
+font-size:13px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.switch{position:relative;width:40px;height:20px}
+.switch input{opacity:0;width:0;height:0}
+.slider{
+position:absolute;top:0;left:0;right:0;bottom:0;
+background:#ccc;transition:.4s;border-radius:20px
+}
+.slider:before{
+position:absolute;content:"";
+height:14px;width:14px;left:3px;bottom:3px;
+background:white;transition:.4s;border-radius:50%
+}
+input:checked + .slider{background:var(--neon)}
+input:checked + .slider:before{transform:translateX(18px)}
+
+.stats{
+background:#fff;color:#000;
+padding:8px;border-radius:8px;
+font-size:12px;margin-bottom:6px;
+}
+
+button{
+background:var(--neon);
+border:none;
+padding:12px;
+width:100%;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+button:active{transform:scale(.97)}
+
+.notification{
+position:fixed;
+top:-70px;
+left:50%;
+transform:translateX(-50%);
+background:var(--neon);
+color:#000;
+padding:14px 25px;
+border-radius:10px;
+font-weight:bold;
+box-shadow:0 0 20px var(--neon);
+transition:.5s ease;
+z-index:999;
+}
+.notification.show{top:20px}
+
+#game{
+height:200px;
+background:#000;
+border-radius:12px;
+position:relative;
+overflow:hidden;
+margin-top:6px;
+}
+.target{
+width:30px;height:30px;
+border-radius:50%;
+background:var(--neon);
+position:absolute;
+box-shadow:0 0 10px var(--neon);
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="notify" class="notification">
+Método ativado com sucesso
+</div>
+
+<div class="container">
+
+<div class="title">DARK DASHBOARD PREMIUM</div>
+
+<!-- COLUNA DE DESEMPENHO -->
+<div class="card">
+<div class="header" onclick="toggle(this)">Desempenho Avançado</div>
+<div class="content">
+<div class="option">Modo Alta Performance<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Estabilidade Inteligente<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Ajuste Dinâmico<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Precisão Assistida<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Correção Automática<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+</div>
+
+<!-- COLUNA CONFIG -->
+<div class="card">
+<div class="header" onclick="toggle(this)">Configurações de Sistema</div>
+<div class="content">
+<div class="option">Modo 120FPS Estável<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Otimização de Jogo<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Redução de Lag<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Modo Ultra Leve<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Ajuste de Gráficos<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+<div class="option">Estabilidade de Rede<label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+</div>
+</div>
+
+<!-- ESTATISTICAS -->
+<div class="card">
+<div class="header" onclick="toggle(this)">Estatísticas</div>
+<div class="content">
+<div class="stats">Sistema: Online</div>
+<div class="stats">Proteção: Ativa</div>
+<div class="stats">Desempenho: 100%</div>
+<div class="stats">Pontos: <span id="score">0</span></div>
+</div>
+</div>
+
+<!-- TREINO -->
+<div class="card">
+<div class="header" onclick="toggle(this)">Treino de Reflexo</div>
+<div class="content">
+<div id="game"></div>
+</div>
+</div>
+
+<button onclick="ativar(this)">Ativar Sistema</button>
+
+</div>
+
+<script>
+function toggle(el){
+let c = el.nextElementSibling;
+c.style.display = c.style.display==="block"?"none":"block";
+}
+
+function ativar(btn){
+btn.innerText="Ativando...";
+btn.disabled=true;
+
+setTimeout(()=>{
+btn.innerText="Sistema Ativo";
+let n=document.getElementById("notify");
+n.classList.add("show");
+setTimeout(()=>{n.classList.remove("show")},3000);
+},1500);
+}
+
+// mini game
+let score=0;
+const game=document.getElementById("game");
+
+function spawn(){
+let t=document.createElement("div");
+t.className="target";
+t.style.top=Math.random()*170+"px";
+t.style.left=Math.random()*330+"px";
+
+t.onclick=function(){
+score++;
+document.getElementById("score").innerText=score;
+game.removeChild(t);
+};
+
+game.appendChild(t);
+setTimeout(()=>{
+if(game.contains(t))game.removeChild(t);
+},1000);
+}
+
+setInterval(spawn,1200);
+</script>
+
+</body>
+  </html>
